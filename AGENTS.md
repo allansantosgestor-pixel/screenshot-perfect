@@ -32,6 +32,6 @@ use the editor.
 ## Jornada ATIVA architecture
 - Keep the public ecosystem on a single anchored page; administration uses the same page and modal forms to preserve the requested workflow.
 - Store each domain in its own Cloud table, optional public attributes in `details`, and personal contacts exclusively in `member_contacts` to enforce privacy through RLS.
-- Authorize mutations with `user_roles` in server functions and RLS; never grant administration automatically to new accounts.
+- Authorize mutations with `user_roles` in server functions and RLS; never grant administration automatically to ordinary new accounts. The explicitly designated initial administrator receives the role through an Auth lifecycle trigger only after email confirmation.
 - Compute overview totals and automatic indicators in security-invoker SQL functions; event result values are keyed by indicator ID to avoid duplicate accounting.
 - Store image paths in private Cloud storage and resolve signed URLs when loading, because public buckets are blocked by workspace policy.

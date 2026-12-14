@@ -15,6 +15,13 @@
       "when": 1797282729938,
       "tag": "0001_platform_calculations",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797283323002,
+      "tag": "0002_authorize_initial_jornada_admin",
+      "breakpoints": true
     }
   ]
 }

@@ -1,0 +1,3 @@
+CREATE FUNCTION public.authorize_initial_jornada_admin() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN IF lower(NEW.email)='allansantos.gestor@gmail.com' AND NEW.email_confirmed_at IS NOT NULL THEN INSERT INTO public.user_roles(user_id,role) VALUES(NEW.id,'admin') ON CONFLICT(user_id,role) DO NOTHING; END IF; RETURN NEW; END $$;
+REVOKE EXECUTE ON FUNCTION public.authorize_initial_jornada_admin() FROM public,anon,authenticated;
+CREATE TRIGGER authorize_initial_jornada_admin AFTER INSERT OR UPDATE OF email_confirmed_at ON auth.users FOR EACH ROW EXECUTE FUNCTION public.authorize_initial_jornada_admin();
