@@ -35,3 +35,4 @@ use the editor.
 - Authorize mutations with `user_roles` in server functions and RLS; never grant administration automatically to ordinary new accounts. The explicitly designated initial administrator receives the role through an Auth lifecycle trigger only after email confirmation.
 - Compute overview totals and automatic indicators in security-invoker SQL functions; event result values are keyed by indicator ID to avoid duplicate accounting.
 - Store image paths in private Cloud storage and resolve signed URLs when loading, because public buckets are blocked by workspace policy.
+- Demo administration uses a component-owned cloned public snapshot; every demo save, delete, reorder and image selection stays in memory, never invoking Cloud writes or exposing private contacts. Exiting or reloading discards it.

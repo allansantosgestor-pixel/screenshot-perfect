@@ -1,0 +1,10 @@
+import {describe,it,expect} from 'vitest';
+import {blank,type PlatformData} from '@/lib/platform';
+import {demoSave,demoDelete,demoReorder,demoTotals} from '@/lib/platform-demo';
+function fixture():PlatformData{return {records:{work_groups:[],events:[],members:[],institutions:[],indicators:[],goals:[],platform_settings:[]},contacts:[],totals:{events:0,people:0,institutions:0,members:0,groups:0,goals:0,indicator_values:{}}};}
+describe('Demonstração isolada',()=>{
+ it('aplica edição e criação sem alterar os registros originais',()=>{const original=fixture();const next=demoSave(original,'work_groups',{...blank('work_groups',2027),id:'demo',name:'Grupo de teste'});expect(original.records.work_groups).toEqual([]);expect(next.records.work_groups[0]?.name).toBe('Grupo de teste');const edited=demoSave(next,'work_groups',{...next.records.work_groups[0]!,name:'Editado'});expect(next.records.work_groups[0]?.name).toBe('Grupo de teste');expect(edited.records.work_groups).toHaveLength(1);});
+ it('remove e reorganiza apenas a cópia',()=>{const original=fixture();original.records.work_groups=[{...blank('work_groups',2027),id:'a'},{...blank('work_groups',2027),id:'b'}];expect(demoReorder(original,'work_groups',['b','a']).records.work_groups[0]?.id).toBe('b');expect(original.records.work_groups[0]?.id).toBe('a');expect(demoDelete(original,'work_groups','a').records.work_groups).toHaveLength(1);expect(original.records.work_groups).toHaveLength(2);});
+ it('recalcula resultados da demonstração sem sobrescrever valores reais',()=>{const original=fixture();original.records.events=[{...blank('events',2027),id:'event',status:'Concluído',details:{people:12}}];expect(demoTotals(original,2027).totals.people).toBe(12);expect(original.totals.people).toBe(0);});
+ it('impede exclusão de um grupo com vínculos na demonstração',()=>{const original=fixture();original.records.members=[{...blank('members',2027),id:'member',group_ids:['group']}];expect(()=>demoDelete(original,'work_groups','group')).toThrow('vínculos');});
+});
