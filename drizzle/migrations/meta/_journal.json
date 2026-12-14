@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797282701074,
+      "tag": "0000_jornada_ativa_platform",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797282729938,
+      "tag": "0001_platform_calculations",
+      "breakpoints": true
+    }
+  ]
+}

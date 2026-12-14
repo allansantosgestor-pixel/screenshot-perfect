@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Jornada ATIVA architecture
+- Keep the public ecosystem on a single anchored page; administration uses the same page and modal forms to preserve the requested workflow.
+- Store each domain in its own Cloud table, optional public attributes in `details`, and personal contacts exclusively in `member_contacts` to enforce privacy through RLS.
+- Authorize mutations with `user_roles` in server functions and RLS; never grant administration automatically to new accounts.
+- Compute overview totals and automatic indicators in security-invoker SQL functions; event result values are keyed by indicator ID to avoid duplicate accounting.
+- Store image paths in private Cloud storage and resolve signed URLs when loading, because public buckets are blocked by workspace policy.
