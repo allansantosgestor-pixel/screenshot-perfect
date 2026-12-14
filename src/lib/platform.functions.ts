@@ -8,6 +8,7 @@ async function rows(client:SupabaseClient,table:string) { const result: unknown[
 async function load(client:SupabaseClient,year:number):Promise<PlatformData> {
  const records=Object.fromEntries(await Promise.all(tables.map(async table=>[table,await rows(client,table)]))) as Record<Table,Entity[]>;
  for(const table of tables) { records[table].sort((a,b)=>(a.position??0)-(b.position??0)||a.id.localeCompare(b.id)); }
+ for(const indicator of records.indicators){if(indicator.source==='manual')continue;const monthly:Record<string,number>={};for(let m=0;m<12;m++){const events=records.events.filter(e=>e.status==='Concluído'&&Number(e.date?.slice(0,4))===indicator.year&&Number(e.date?.slice(5,7))===m+1&&(!indicator.group_id||e.group_id===indicator.group_id));monthly[String(m)]=indicator.source==='events'?events.length:events.reduce((sum,e)=>{const results=e.details['results'];return sum+(indicator.source==='people'?Number(e.details['people']??0):typeof results==='object'&&!Array.isArray(results)?Number(results[indicator.id]??0):0);},0);}indicator.details['monthly']=monthly;}
  const media=Object.values(records).flat().filter(r=>typeof r.details['image']==='string');
  await Promise.all(media.map(async r=>{const {data}=await client.storage.from('platform-media').createSignedUrl(String(r.details['image']),3600); if(data) r.details['image_url']=data.signedUrl; }));
  const {data:totals,error}=await client.rpc('platform_totals',{reference_year:year}); if(error) throw new Error('Não foi possível calcular os indicadores.');
